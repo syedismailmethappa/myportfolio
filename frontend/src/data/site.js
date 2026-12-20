@@ -2,8 +2,7 @@
  * Personal content for the whole site.
  * Update this file to change your name, links, portrait, projects, skills, and timeline.
  *
- * Timeline arrays are empty on purpose. Add only real education, work, internships,
- * and certifications. Each entry uses this shape:
+ * Add only real education and certification details. Each entry uses this shape:
  * {
  *   title: 'Role, degree, or certificate',
  *   organization: 'Company, school, or issuer',
@@ -25,7 +24,7 @@ const site = {
   email: 'ismailmethappa@gmail.com',
   available: true,
   availabilityLabel: 'Open to opportunities',
-  github: 'https://github.com/yourusername',
+  github: 'https://github.com/syedismailmethappa/myportfolio',
   linkedin: 'https://www.linkedin.com/in/syed-ismail-methappa-undefined-8a1663457/',
   cvUrl: '/cv.pdf',
   portrait: '/syed-ismail-methappa-portfolio.jpeg',
@@ -36,7 +35,7 @@ const site = {
       'I am a Python Full Stack Developer based in India. I build responsive web applications with React and Django, and I care about accessibility, clear structure, and software that stays dependable after launch.',
     journeyTitle: 'Developer journey',
     journey:
-      'I enjoy products where the interface and the API are designed together. I start by clarifying the problem, shape the data and the screens around it, and keep the code easy for the next person to change. Replace this paragraph with your own story.',
+      'I enjoy working across the full stack: shaping clear interfaces, building dependable APIs, and keeping codebases easy to understand and evolve.',
     objectivesTitle: 'Career objectives',
     objectives: [
       {
@@ -58,33 +57,171 @@ const site = {
       title: 'Frontend',
       summary: 'Layout, interaction, and the details people notice.',
       items: [
-        { name: 'HTML', icon: 'Code2' },
-        { name: 'CSS', icon: 'Palette' },
-        { name: 'JavaScript', icon: 'Braces' },
-        { name: 'React', icon: 'Atom' },
-        { name: 'Tailwind CSS', icon: 'Wind' },
+        {
+          name: 'HTML',
+          icon: 'Code2',
+          language: 'html',
+          example: `<form action="/contact" method="post">
+  <label for="email">Email</label>
+  <input id="email" name="email" type="email" required />
+  <button type="submit">Send</button>
+</form>`,
+        },
+        {
+          name: 'CSS',
+          icon: 'Palette',
+          language: 'css',
+          example: `.card {
+  display: grid;
+  gap: 1rem;
+  padding: 1.5rem;
+  border-radius: 1rem;
+}`,
+        },
+        {
+          name: 'JavaScript',
+          icon: 'Braces',
+          language: 'javascript',
+          example: `function greet(name) {
+  return "Hello, " + name
+}
+
+console.log(greet("Developer"))`,
+        },
+        {
+          name: 'React',
+          icon: 'Atom',
+          language: 'jsx',
+          example: `function Welcome({ name }) {
+  return <h1>Hello, {name}</h1>
+}`,
+        },
+        {
+          name: 'Tailwind CSS',
+          icon: 'Wind',
+          language: 'jsx',
+          example: `<button className="rounded-lg bg-red-600 px-4 py-2 text-white">
+  Contact me
+</button>`,
+        },
       ],
     },
     backend: {
       title: 'Backend',
       summary: 'APIs and server-side application logic.',
       items: [
-        { name: 'Python', icon: 'TerminalSquare' },
-        { name: 'Django', icon: 'Server' },
-        { name: 'Django REST Framework', icon: 'Workflow' },
-        { name: 'REST APIs', icon: 'Cable' },
+        {
+          name: 'Python',
+          icon: 'TerminalSquare',
+          language: 'python',
+          example: `def greet(name: str) -> str:
+    return f"Hello, {name}!"
+
+print(greet("Developer"))`,
+        },
+        {
+          name: 'Django',
+          icon: 'Server',
+          language: 'python',
+          example: `from django.db import models
+
+class Message(models.Model):
+    email = models.EmailField()
+    body = models.TextField()`,
+        },
+        {
+          name: 'Django REST Framework',
+          icon: 'Workflow',
+          language: 'python',
+          example: `from rest_framework import serializers
+
+class ContactSerializer(serializers.Serializer):
+    email = serializers.EmailField()
+    message = serializers.CharField(max_length=2000)`,
+        },
+        {
+          name: 'REST APIs',
+          icon: 'Cable',
+          language: 'javascript',
+          example: `const response = await fetch("/api/health/")
+
+if (!response.ok) {
+  throw new Error("Request failed")
+}
+
+const data = await response.json()
+console.log(data)`,
+        },
       ],
     },
     tools: {
       title: 'Database and Tools',
       summary: 'Data stores and the tools around the work.',
       items: [
-        { name: 'PostgreSQL', icon: 'Database' },
-        { name: 'MySQL', icon: 'Database' },
-        { name: 'SQLite', icon: 'Database' },
-        { name: 'Git', icon: 'GitBranch' },
-        { name: 'GitHub', icon: 'Github' },
-        { name: 'Postman', icon: 'Send' },
+        {
+          name: 'PostgreSQL',
+          icon: 'Database',
+          language: 'sql',
+          example: `CREATE TABLE messages (
+    id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    email TEXT NOT NULL
+);`,
+        },
+        {
+          name: 'MySQL',
+          icon: 'Database',
+          language: 'sql',
+          example: `CREATE TABLE messages (
+    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    email VARCHAR(254) NOT NULL
+);`,
+        },
+        {
+          name: 'SQLite',
+          icon: 'Database',
+          language: 'sql',
+          example: `CREATE TABLE messages (
+    id INTEGER PRIMARY KEY,
+    email TEXT NOT NULL
+);`,
+        },
+        {
+          name: 'Git',
+          icon: 'GitBranch',
+          language: 'shell',
+          example: `git add .
+git commit -m "Add a feature"
+git push origin main`,
+        },
+        {
+          name: 'GitHub',
+          icon: 'Github',
+          language: 'yaml',
+          example: `name: Build
+on: [push, pull_request]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: npm ci
+      - run: npm run build`,
+        },
+        {
+          name: 'Postman',
+          icon: 'Send',
+          language: 'http',
+          example: `POST {{baseUrl}}/api/contact/
+Content-Type: application/json
+
+{
+  "name": "Ada",
+  "email": "ada@example.com",
+  "subject": "Hello",
+  "message": "I would like to connect."
+}`,
+        },
       ],
     },
   },
@@ -93,13 +230,24 @@ const site = {
       id: 'instapilot',
       title: 'InstaPilot AI',
       summary:
-        'A SaaS product for Instagram direct messages: shared inboxes, reply templates, and a review step before anything is sent.',
+        'An Instagram DM platform with a shared inbox, reusable replies, and a review step before messages are sent.',
       stack: ['React', 'Tailwind CSS', 'Django', 'Django REST Framework', 'PostgreSQL'],
       github: '',
-      demo: '',
-      image: '',
+      demo: 'https://instapilot-nknd.onrender.com/',
+      image: '/projects/instapilot-preview.png',
       accent: ['#7F1D1D', '#EF4444'],
       featured: true,
+    },
+    {
+      id: 'student-portal-login',
+      title: 'Student Portal Login',
+      summary: 'A student sign-in experience built with React, Supabase authentication, and Brevo email delivery.',
+      stack: ['React', 'Supabase', 'Brevo'],
+      github: '',
+      demo: 'https://syedismailmethappa.github.io/mohammed/',
+      image: '/projects/student-portal-preview.png',
+      accent: ['#312E81', '#7C3AED'],
+      featured: false,
     },
     {
       id: 'ecommerce',
@@ -117,7 +265,7 @@ const site = {
       id: 'tasks',
       title: 'Task Management Application',
       summary:
-        'A CRUD workspace for creating, updating, completing, and removing tasks, with the flow kept obvious.',
+        'A focused task workspace for creating, updating, completing, and removing tasks.',
       stack: ['React', 'Django', 'Django REST Framework', 'SQLite'],
       github: '',
       demo: '',
@@ -129,7 +277,7 @@ const site = {
       id: 'portfolio',
       title: 'Portfolio Website',
       summary:
-        'A personal developer site with a 3D hero, a project archive, and a contact form saved through a Django REST API.',
+        'A personal portfolio featuring a 3D hero, selected projects, and a contact form connected to a Django REST API.',
       stack: ['React', 'Tailwind CSS', 'Three.js', 'Django', 'Django REST Framework'],
       github: '',
       demo: '',
@@ -139,11 +287,41 @@ const site = {
     },
   ],
   timeline: {
-    note: 'Add your education, work, internships, and certifications in src/data/site.js. Nothing is listed here until you add it.',
-    education: [],
-    work: [],
-    internships: [],
-    certifications: [],
+    note: 'Education and certification details from my academic and training background.',
+    education: [
+      {
+        title: 'Bachelor of Computer Application (BCA)',
+        organization: 'Mar Gregorios College of Arts and Science',
+        start: 'Jul 2022',
+        end: 'May 2025',
+        summary: 'University of Madras (UG) · CGPA: 7.02',
+      },
+      {
+        title: 'Class XII',
+        organization: 'Harvard Hi-tech Matric Higher Secondary School',
+        start: 'Jun 2021',
+        end: 'May 2022',
+        summary: 'Percentage: 63%',
+      },
+      {
+        title: 'Class X',
+        organization: 'Harvard Hi-tech Matric Higher Secondary School',
+        start: 'Jun 2019',
+        end: 'May 2020',
+        summary: 'Percentage: 77%',
+      },
+    ],
+    certifications: [
+      {
+        title: 'Python Full Stack with JS & React',
+        organization: 'FITA Training & Placement',
+        location: 'Anna Nagar, Chennai',
+        start: 'Sep 2025',
+        summary: 'Certificate of Excellence for completing the 3.5-month training program.',
+        image: '/certificates/certificate-fita.jpeg',
+        imageAlt: 'FITA Certificate of Excellence for Python Full Stack with JS and React training.',
+      },
+    ],
   },
 }
 
@@ -154,6 +332,6 @@ export const SECTION_LINKS = [
   { id: 'about', label: 'About' },
   { id: 'skills', label: 'Skills' },
   { id: 'projects', label: 'Projects' },
-  { id: 'experience', label: 'Experience' },
+  { id: 'experience', label: 'Education' },
   { id: 'contact', label: 'Contact' },
 ]

@@ -7,7 +7,7 @@ import SectionHeading from '../components/SectionHeading'
 
 export default function Contact() {
   return (
-    <section id="contact" className="section scroll-mt-24" aria-labelledby="contact-heading">
+    <section id="contact" className="section" aria-labelledby="contact-heading">
       <Container>
         <div className="grid items-start gap-8 lg:grid-cols-[0.8fr_1.2fr]">
           <Reveal>
@@ -16,8 +16,8 @@ export default function Contact() {
                 id="contact-heading"
                 index="05"
                 eyebrow="Contact"
-                title="Let's build something"
-                text="Send a note through the form. It is validated in the browser and again by the Django API, then stored so you can read it in Django admin."
+                title="Let's start a conversation"
+                text="Have a question, project idea, or opportunity in mind? Send me a message using the form."
               />
               <div className="glass mt-8 space-y-4 p-6">
                 <a className="flex items-center gap-3 font-medium" href={`mailto:${site.email}`}>

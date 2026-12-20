@@ -21,14 +21,6 @@ function ProjectArt({ accent }) {
 }
 
 function ProjectLink({ href, children }) {
-  if (!href) {
-    return (
-      <span className="btn btn-secondary" aria-disabled="true" title="Add this URL in src/data/site.js">
-        {children}
-      </span>
-    )
-  }
-
   const external = href.startsWith('http')
   return (
     <a className="btn btn-secondary" href={href} {...(external ? { target: '_blank', rel: 'noreferrer' } : {})}>
@@ -66,14 +58,20 @@ export default function ProjectCard({ project }) {
               </li>
             ))}
           </ul>
-          <div className="mt-6 flex flex-wrap gap-3">
-            <ProjectLink href={project.github}>
-              <Github size={16} aria-hidden="true" /> GitHub
-            </ProjectLink>
-            <ProjectLink href={project.demo}>
-              <ArrowUpRight size={16} aria-hidden="true" /> Live demo
-            </ProjectLink>
-          </div>
+          {project.github || project.demo ? (
+            <div className="mt-6 flex flex-wrap gap-3">
+              {project.github ? (
+                <ProjectLink href={project.github}>
+                  <Github size={16} aria-hidden="true" /> GitHub
+                </ProjectLink>
+              ) : null}
+              {project.demo ? (
+                <ProjectLink href={project.demo}>
+                  <ArrowUpRight size={16} aria-hidden="true" /> Live demo
+                </ProjectLink>
+              ) : null}
+            </div>
+          ) : null}
         </div>
       </div>
     </motion.article>

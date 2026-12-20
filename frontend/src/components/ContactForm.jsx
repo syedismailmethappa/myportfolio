@@ -69,7 +69,7 @@ export default function ContactForm() {
           text: apiErrors.hp_field || 'Please correct the highlighted fields.',
         })
       } else if (response?.status === 429) {
-        setStatus({ type: 'error', text: 'Too many messages were sent from this network. Try again later.' })
+        setStatus({ type: 'error', text: 'Too many messages were submitted recently. Please wait a moment and try again.' })
       } else if (response?.status === 503) {
         setStatus({
           type: 'error',
@@ -78,7 +78,7 @@ export default function ContactForm() {
       } else {
         setStatus({
           type: 'error',
-          text: 'Could not reach the contact API. Check the API URL, server, and CORS_ALLOWED_ORIGINS.',
+          text: 'Your message could not be sent right now. Please try again later or email me directly.',
         })
       }
     } finally {

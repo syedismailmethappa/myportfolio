@@ -6,14 +6,14 @@ import SectionHeading from '../components/SectionHeading'
 
 export default function Projects() {
   return (
-    <section id="projects" className="section scroll-mt-24" aria-labelledby="projects-heading">
+    <section id="projects" className="section" aria-labelledby="projects-heading">
       <Container>
         <SectionHeading
           id="projects-heading"
           index="03"
           eyebrow="Projects"
           title="Selected work"
-          text="Each card is driven by src/data/site.js. Add a GitHub URL, a live demo URL, or a screenshot path when you have them."
+          text="A selection of full-stack applications and focused web experiences. Explore each project to see its tools and available demo."
         />
         <div className="mt-10 grid gap-5 lg:grid-cols-2">
           {site.projects.map((project, index) => (

@@ -17,14 +17,32 @@ function skillNames() {
   ].map((item) => item.name)
 }
 
+const SKILL_POSITIONS = [
+  [22, 20],
+  [50, 18],
+  [78, 20],
+  [20, 34],
+  [40, 34],
+  [60, 34],
+  [80, 34],
+  [50, 46],
+  [20, 56],
+  [80, 56],
+  [50, 65],
+  [20, 78],
+  [40, 78],
+  [60, 78],
+  [80, 78],
+]
+
 export default function Hero() {
   const reduce = usePrefersReducedMotion()
   const webgl = useWebGL()
   const show3d = webgl && !reduce
-  const names = skillNames()
+  const skills = skillNames()
 
   return (
-    <section id="home" className="scroll-mt-24 pb-8 pt-28 sm:pt-32">
+    <section id="home" className="pb-8 pt-28 sm:pt-32">
       <Container>
         <div className="grid items-center gap-12 lg:grid-cols-[1.05fr_0.95fr]">
           <div>
@@ -66,7 +84,7 @@ export default function Hero() {
             </div>
           </div>
 
-          <div className="relative h-[420px] sm:h-[520px]">
+          <div className="hero-art relative h-[420px] sm:h-[520px]">
             <div className="absolute inset-[10%] rounded-full bg-[radial-gradient(circle_at_center,rgba(239,68,68,0.28),rgba(127,29,29,0.14)_45%,transparent_70%)]" />
             <SceneBoundary fallback={<OrbFallback label="Decorative gradient illustration" />}>
               {show3d ? (
@@ -83,36 +101,29 @@ export default function Hero() {
                 />
               )}
             </SceneBoundary>
-          </div>
-        </div>
-      </Container>
-
-      <div className="mt-14 overflow-hidden border-y border-slate-200/80 py-4 dark:border-white/10" aria-hidden="true">
-        {reduce ? (
-          <div className="mx-auto flex max-w-6xl flex-wrap gap-x-6 gap-y-2 px-5">
-            {names.map((name) => (
-              <span key={name} className="font-display text-xs uppercase tracking-[0.22em] text-slate-500 dark:text-slate-400">
-                {name}
-              </span>
-            ))}
-          </div>
-        ) : (
-          <div className="marquee flex w-max">
-            {[0, 1].map((copy) => (
-              <div key={copy} className="flex gap-10 pr-10">
-                {names.map((name) => (
+            <div className="hero-skill-field" aria-hidden="true">
+              {skills.map((name, index) => {
+                const [x, y] = SKILL_POSITIONS[index]
+                return (
                   <span
-                    key={`${copy}-${name}`}
-                    className="font-display text-xs uppercase tracking-[0.22em] text-slate-500 dark:text-slate-400"
+                    key={name}
+                    className="hero-skill-chip"
+                    style={{
+                      '--skill-x': `${x}%`,
+                      '--skill-y': `${y}%`,
+                      '--skill-depth': `${12 + (index % 4) * 8}px`,
+                      '--skill-tilt': `${index % 2 === 0 ? -8 : 8}deg`,
+                      '--skill-delay': `${-(index % 5) * 0.45}s`,
+                    }}
                   >
                     {name}
                   </span>
-                ))}
-              </div>
-            ))}
+                )
+              })}
+            </div>
           </div>
-        )}
-      </div>
+        </div>
+      </Container>
     </section>
   )
 }

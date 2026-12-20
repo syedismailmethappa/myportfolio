@@ -1,4 +1,4 @@
-import { Award, Briefcase, Building2, GraduationCap } from 'lucide-react'
+import { Award, GraduationCap } from 'lucide-react'
 import site from '../data/site'
 import Container from '../components/Container'
 import Reveal from '../components/Reveal'
@@ -7,20 +7,18 @@ import Timeline from '../components/Timeline'
 
 const groups = [
   { key: 'education', label: 'Education', icon: GraduationCap, items: site.timeline.education },
-  { key: 'work', label: 'Work experience', icon: Briefcase, items: site.timeline.work },
-  { key: 'internships', label: 'Internships', icon: Building2, items: site.timeline.internships },
   { key: 'certifications', label: 'Certifications', icon: Award, items: site.timeline.certifications },
 ]
 
 export default function Experience() {
   return (
-    <section id="experience" className="section scroll-mt-24" aria-labelledby="experience-heading">
+    <section id="experience" className="section" aria-labelledby="experience-heading">
       <Container>
         <SectionHeading
           id="experience-heading"
           index="04"
-          eyebrow="Experience"
-          title="Education and experience"
+          eyebrow="Education"
+          title="Education and certifications"
           text={site.timeline.note}
         />
         <div className="mt-10 grid gap-5 md:grid-cols-2">

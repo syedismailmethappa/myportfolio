@@ -8,14 +8,14 @@ const groups = [site.skills.frontend, site.skills.backend, site.skills.tools]
 
 export default function Skills() {
   return (
-    <section id="skills" className="section scroll-mt-24" aria-labelledby="skills-heading">
+    <section id="skills" className="section" aria-labelledby="skills-heading">
       <Container>
         <SectionHeading
           id="skills-heading"
           index="02"
           eyebrow="Skills"
           title="What I work with"
-          text="The tools behind the interface, the API, and the database. Edit the list in src/data/site.js."
+          text="Technologies I work with across the frontend, backend, and data layers. Select a skill to explore a code example."
         />
         <div className="mt-10 grid gap-5 lg:grid-cols-3">
           {groups.map((group, index) => (

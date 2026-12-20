@@ -25,6 +25,22 @@ export default function Timeline({ items, emptyLabel }) {
               {[item.organization, item.location].filter(Boolean).join(' · ')}
             </p>
             {item.summary ? <p className="mt-2 text-sm leading-6 text-slate-600 dark:text-slate-400">{item.summary}</p> : null}
+            {item.image ? (
+              <a
+                className="mt-4 block overflow-hidden rounded-xl border border-slate-200 bg-black/5 p-2 dark:border-white/10 dark:bg-black/20"
+                href={item.image}
+                target="_blank"
+                rel="noreferrer"
+                aria-label={`Open ${item.title || 'certificate'} image in a new tab`}
+              >
+                <img
+                  className="mx-auto max-h-80 w-full object-contain"
+                  src={item.image}
+                  alt={item.imageAlt || `${item.title || 'Certificate'} image`}
+                  loading="lazy"
+                />
+              </a>
+            ) : null}
           </li>
         )
       })}
