@@ -48,11 +48,11 @@ html {
   z-index: 20;
   display: inline-flex;
   align-items: center;
-  border: 1px solid rgba(255, 255, 255, 0.2);
+  border: 1px solid rgba(198, 168, 107, 0.4);
   border-radius: 9999px;
-  background: rgba(15, 23, 42, 0.86);
+  background: rgba(20, 18, 14, 0.9);
   padding: 0.5rem 0.8rem;
-  color: #fecaca;
+  color: #e8d8b5;
   font-size: 0.75rem;
   font-weight: 600;
   box-shadow: 0 12px 30px rgba(0, 0, 0, 0.3);
@@ -74,7 +74,7 @@ html {
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
   .about-profile-card:hover {
     transform: perspective(1100px) rotateX(3deg) rotateY(-5deg) translateY(-4px);
-    box-shadow: 0 32px 80px -36px rgba(239, 68, 68, 0.5);
+    box-shadow: 0 32px 80px -36px rgba(198, 168, 107, 0.4);
   }
 
   .about-objective-card:hover {
@@ -93,7 +93,7 @@ body {
 }
 
 ::selection {
-  background: rgba(239, 68, 68, 0.38);
+  background: rgba(198, 168, 107, 0.35);
 }
 
 ::-webkit-scrollbar {
@@ -102,31 +102,35 @@ body {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(185, 28, 28, 0.55);
+  background: rgba(142, 109, 57, 0.6);
   border: 3px solid transparent;
   border-radius: 999px;
   background-clip: padding-box;
 }
 
 :focus-visible {
-  outline: 2px solid #f87171;
+  outline: 2px solid #c6a86b;
   outline-offset: 3px;
 }
 
 @layer components {
   .section {
-    @apply py-20 sm:py-28;
+    @apply py-12 sm:py-16;
   }
 
   .text-gradient {
-    background-image: linear-gradient(90deg, #7f1d1d, #dc2626 45%, #fb7185);
+    background-image: linear-gradient(100deg, #6e512b, #8e6d39 48%, #c6a86b);
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
   }
 
+  .dark .text-gradient {
+    background-image: linear-gradient(100deg, #d8c08a, #c6a86b 48%, #f4ebd5);
+  }
+
   .glass {
-    @apply rounded-3xl border border-slate-200/80 bg-white/75 shadow-[0_24px_70px_-36px_rgba(15,23,42,0.45)] backdrop-blur-xl dark:border-white/10 dark:bg-white/[0.045] dark:shadow-[0_24px_80px_-40px_rgba(239,68,68,0.4)];
+    @apply rounded-3xl border border-slate-200/80 bg-white/75 shadow-[0_24px_70px_-36px_rgba(58,45,24,0.24)] backdrop-blur-xl dark:border-white/10 dark:bg-white/[0.045] dark:shadow-[0_24px_80px_-40px_rgba(198,168,107,0.28)];
   }
 
   .btn {
@@ -134,11 +138,11 @@ body {
   }
 
   .btn-primary {
-    @apply bg-gradient-to-r from-red-800 via-red-600 to-red-500 text-white shadow-lg shadow-red-900/30 hover:brightness-110;
+    @apply bg-gradient-to-r from-gold-700 via-gold-500 to-gold-300 text-stone-950 shadow-lg shadow-gold-900/25 hover:brightness-105;
   }
 
   .btn-secondary {
-    @apply border border-slate-300/80 bg-white/70 text-slate-900 hover:border-red-400/70 dark:border-white/15 dark:bg-white/5 dark:text-white;
+    @apply border border-slate-300/80 bg-white/70 text-slate-900 hover:border-gold-500/70 hover:text-gold-700 dark:border-white/15 dark:bg-white/5 dark:text-white dark:hover:border-gold-300/50 dark:hover:text-gold-200;
   }
 
   .btn-ghost {
@@ -151,7 +155,7 @@ body {
   }
 
   .icon-btn {
-    @apply inline-flex h-11 w-11 items-center justify-center rounded-full border border-slate-300/80 bg-white/70 text-slate-800 transition hover:border-red-400/70 hover:text-red-700 dark:border-white/10 dark:bg-white/5 dark:text-slate-100 dark:hover:text-red-300;
+    @apply inline-flex h-11 w-11 items-center justify-center rounded-full border border-slate-300/80 bg-white/70 text-slate-800 transition hover:border-gold-500/70 hover:text-gold-700 dark:border-white/10 dark:bg-white/5 dark:text-slate-100 dark:hover:border-gold-300/50 dark:hover:text-gold-200;
   }
 
   .label {
@@ -171,7 +175,32 @@ body {
   }
 
   .skill-pill {
-    @apply flex items-center gap-2 rounded-2xl border border-slate-200/80 bg-slate-50/80 px-3 py-2.5 text-sm font-medium text-slate-800 transition hover:-translate-y-0.5 hover:border-red-400/60 motion-reduce:transform-none motion-reduce:hover:transform-none dark:border-white/10 dark:bg-white/[0.03] dark:text-slate-100;
+    @apply flex items-center gap-2 rounded-2xl border border-slate-200/80 bg-slate-50/80 px-3 py-2.5 text-sm font-medium text-slate-800 transition hover:-translate-y-0.5 hover:border-gold-500/60 motion-reduce:transform-none motion-reduce:hover:transform-none dark:border-white/10 dark:bg-white/[0.03] dark:text-slate-100;
+  }
+}
+
+.dark .glass {
+  border-color: rgba(198, 168, 107, 0.16);
+}
+
+.brand-monogram {
+  display: inline-flex;
+  width: 2.75rem;
+  height: 2.75rem;
+  flex: none;
+  filter: drop-shadow(0 5px 9px rgba(0, 0, 0, 0.28));
+  transition: transform 350ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.brand-monogram svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .brand-link:hover .brand-monogram {
+    transform: rotate(-7deg) translateY(-1px);
   }
 }
 
@@ -218,16 +247,16 @@ body {
   align-items: center;
   justify-content: center;
   max-width: calc(100vw - 2.5rem);
-  border: 1px solid rgba(248, 113, 113, 0.38);
+  border: 1px solid rgba(198, 168, 107, 0.55);
   border-radius: 9999px;
   background: rgba(8, 8, 9, 0.78);
   padding: 0.48rem 0.72rem;
-  color: #fff1f2;
+  color: #f4ebd5;
   font-size: 0.68rem;
   font-weight: 700;
   line-height: 1.2;
   white-space: nowrap;
-  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(232, 216, 181, 0.16);
   backdrop-filter: blur(12px);
   transform: translate3d(-50%, -50%, var(--skill-depth)) rotateX(9deg) rotateY(var(--skill-tilt));
   animation: hero-skill-float 4.5s ease-in-out infinite;
@@ -307,7 +336,8 @@ body {
   }
 
   .about-profile-card,
-  .about-objective-card {
+  .about-objective-card,
+  .brand-monogram {
     transition: none;
     transform: none;
   }

@@ -1,7 +1,7 @@
 export default function SectionHeading({ id, index, eyebrow, title, text }) {
   return (
     <div className="max-w-2xl">
-      <p className="text-xs font-semibold uppercase tracking-[0.28em] text-red-700 dark:text-red-300">
+      <p className="text-xs font-semibold uppercase tracking-[0.28em] text-gold-700 dark:text-gold-200">
         {index} / {eyebrow}
       </p>
       <h2 id={id} className="mt-3 font-display text-4xl font-semibold tracking-tight text-slate-950 dark:text-white sm:text-5xl">

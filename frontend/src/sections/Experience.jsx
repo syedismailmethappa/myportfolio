@@ -21,7 +21,7 @@ export default function Experience() {
           title="Education and certifications"
           text={site.timeline.note}
         />
-        <div className="mt-10 grid gap-5 md:grid-cols-2">
+        <div className="mt-10 grid grid-cols-1 gap-5 md:grid-cols-2">
           {groups.map((group, index) => {
             const Icon = group.icon
             return (

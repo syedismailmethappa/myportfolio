@@ -37,31 +37,31 @@ function Sculpture() {
         <mesh>
           <icosahedronGeometry args={[1.05, 0]} />
           <meshStandardMaterial
-            color="#1a0507"
-            emissive="#ef4444"
-            emissiveIntensity={0.45}
-            metalness={0.78}
-            roughness={0.22}
+            color="#332514"
+            emissive="#c6a86b"
+            emissiveIntensity={0.36}
+            metalness={0.88}
+            roughness={0.2}
           />
         </mesh>
         <mesh>
           <icosahedronGeometry args={[1.34, 1]} />
-          <meshBasicMaterial color="#fb7185" wireframe transparent opacity={0.42} />
+          <meshBasicMaterial color="#ead8b5" wireframe transparent opacity={0.42} />
         </mesh>
       </group>
       <mesh ref={halo}>
         <torusGeometry args={[1.92, 0.012, 12, 100]} />
-        <meshBasicMaterial color="#fecaca" transparent opacity={0.9} />
+        <meshBasicMaterial color="#f4ebd5" transparent opacity={0.9} />
       </mesh>
       <mesh rotation={[0.5, 0.2, 0.2]}>
         <torusGeometry args={[2.2, 0.008, 12, 100]} />
-        <meshBasicMaterial color="#dc2626" transparent opacity={0.75} />
+        <meshBasicMaterial color="#c6a86b" transparent opacity={0.75} />
       </mesh>
       <group ref={motes}>
         {motePositions.map((position, index) => (
           <mesh key={position.join('-')} position={position}>
             <sphereGeometry args={[index % 2 === 0 ? 0.035 : 0.02, 8, 8]} />
-            <meshBasicMaterial color={index % 2 === 0 ? '#f87171' : '#fee2e2'} />
+            <meshBasicMaterial color={index % 2 === 0 ? '#c6a86b' : '#f4ebd5'} />
           </mesh>
         ))}
       </group>
@@ -96,8 +96,8 @@ export default function HeroScene() {
         }}
       >
         <ambientLight intensity={0.85} />
-        <pointLight position={[4, 3, 4]} intensity={50} color="#f87171" />
-        <pointLight position={[-4, -2, 3]} intensity={36} color="#dc2626" />
+        <pointLight position={[4, 3, 4]} intensity={42} color="#e8d8b5" />
+        <pointLight position={[-4, -2, 3]} intensity={32} color="#c6a86b" />
         <Sculpture />
       </Canvas>
     </div>

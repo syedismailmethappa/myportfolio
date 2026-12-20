@@ -43,7 +43,7 @@ export default function Footer() {
 
           <div className="flex flex-col gap-4">
             <SocialLinks email />
-            <a className="text-sm font-medium text-slate-800 hover:text-red-700 dark:text-slate-100 dark:hover:text-red-300" href={`mailto:${site.email}`}>
+            <a className="text-sm font-medium text-slate-800 hover:text-gold-700 dark:text-slate-100 dark:hover:text-gold-200" href={`mailto:${site.email}`}>
               {site.email}
             </a>
           </div>

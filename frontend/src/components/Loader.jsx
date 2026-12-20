@@ -16,7 +16,7 @@ export default function Loader() {
       <p className="mt-6 font-display text-2xl">{site.name}</p>
       <p className="mt-2 text-sm text-slate-500 dark:text-slate-400">Loading portfolio</p>
       <div className="mt-6 h-1 w-40 overflow-hidden rounded-full bg-slate-200 dark:bg-white/10" aria-hidden="true">
-        <div className="loader-bar h-full w-1/2 rounded-full bg-gradient-to-r from-red-800 to-red-400" />
+        <div className="loader-bar h-full w-1/2 rounded-full bg-gradient-to-r from-gold-700 to-gold-300" />
       </div>
     </motion.div>
   )

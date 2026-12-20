@@ -17,7 +17,7 @@ export default function Skills() {
           title="What I work with"
           text="Technologies I work with across the frontend, backend, and data layers. Select a skill to explore a code example."
         />
-        <div className="mt-10 grid gap-5 lg:grid-cols-3">
+        <div className="mt-10 grid grid-cols-1 gap-5 lg:grid-cols-3">
           {groups.map((group, index) => (
             <Reveal key={group.title} delay={index * 0.06} className="h-full">
               <SkillCard group={group} />

@@ -40,7 +40,7 @@ export default function ParticleField() {
 
     const draw = () => {
       context.clearRect(0, 0, window.innerWidth, window.innerHeight)
-      context.fillStyle = theme === 'dark' ? 'rgba(248, 113, 113, 0.45)' : 'rgba(185, 28, 28, 0.28)'
+      context.fillStyle = theme === 'dark' ? 'rgba(232, 216, 181, 0.42)' : 'rgba(142, 109, 57, 0.28)'
       dots.forEach((dot) => {
         if (running) {
           dot.x += dot.vx

@@ -258,7 +258,7 @@ Content-Type: application/json
       github: '',
       demo: '',
       image: '',
-      accent: ['#991B1B', '#DC2626'],
+      accent: ['#2F2416', '#AF8D4F'],
       featured: false,
     },
     {
@@ -270,7 +270,7 @@ Content-Type: application/json
       github: '',
       demo: '',
       image: '',
-      accent: ['#450A0A', '#B91C1C'],
+      accent: ['#171510', '#6E512B'],
       featured: false,
     },
     {
@@ -282,7 +282,7 @@ Content-Type: application/json
       github: '',
       demo: '',
       image: '',
-      accent: ['#1A0507', '#F87171'],
+      accent: ['#11100D', '#C6A86B'],
       featured: false,
     },
   ],

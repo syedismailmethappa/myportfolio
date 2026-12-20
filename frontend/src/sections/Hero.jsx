@@ -44,7 +44,7 @@ export default function Hero() {
   return (
     <section id="home" className="pb-8 pt-28 sm:pt-32">
       <Container>
-        <div className="grid items-center gap-12 lg:grid-cols-[1.05fr_0.95fr]">
+        <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-[1.05fr_0.95fr]">
           <div>
             <p className="inline-flex items-center gap-2 rounded-full border border-slate-300/80 bg-white/70 px-3 py-1 text-xs font-medium text-slate-700 dark:border-white/10 dark:bg-white/5 dark:text-slate-200">
               <span className="relative flex h-2 w-2" aria-hidden="true">
@@ -56,10 +56,10 @@ export default function Hero() {
               {site.availabilityLabel}
             </p>
 
-            <h1 className="mt-6 max-w-xl text-balance font-display text-5xl font-semibold tracking-tight text-slate-950 dark:text-white sm:text-6xl lg:text-7xl">
+            <h1 className="mt-6 max-w-xl text-balance font-display text-4xl font-semibold tracking-tight text-slate-950 dark:text-white sm:text-6xl lg:text-7xl">
               {site.name}
             </h1>
-            <p className="mt-3 font-display text-2xl sm:text-3xl">
+            <p className="mt-3 font-display text-xl sm:text-3xl">
               <span className="text-gradient">{site.role}</span>
             </p>
             <p className="mt-5 flex items-center gap-2 text-sm text-slate-600 dark:text-slate-400">
@@ -85,7 +85,7 @@ export default function Hero() {
           </div>
 
           <div className="hero-art relative h-[420px] sm:h-[520px]">
-            <div className="absolute inset-[10%] rounded-full bg-[radial-gradient(circle_at_center,rgba(239,68,68,0.28),rgba(127,29,29,0.14)_45%,transparent_70%)]" />
+            <div className="absolute inset-[10%] rounded-full bg-[radial-gradient(circle_at_center,rgba(198,168,107,0.24),rgba(110,81,43,0.12)_45%,transparent_70%)]" />
             <SceneBoundary fallback={<OrbFallback label="Decorative gradient illustration" />}>
               {show3d ? (
                 <Suspense fallback={<OrbFallback label="Loading 3D illustration" />}>

@@ -8,13 +8,13 @@ export default function Timeline({ items, emptyLabel }) {
   }
 
   return (
-    <ol className="relative space-y-6 border-l border-red-400/40 pl-6">
+    <ol className="relative space-y-6 border-l border-gold-500/40 pl-6">
       {items.map((item) => {
         const key = `${item.title || 'entry'}-${item.organization || ''}-${item.start || ''}`
         return (
           <li key={key} className="relative">
-            <span className="absolute -left-[1.7rem] top-1.5 h-3 w-3 rounded-full border-2 border-white bg-red-500 dark:border-ink" aria-hidden="true" />
-            <p className="text-xs font-semibold uppercase tracking-[0.16em] text-red-700 dark:text-red-300">
+            <span className="absolute -left-[1.7rem] top-1.5 h-3 w-3 rounded-full border-2 border-white bg-gold-600 dark:border-ink" aria-hidden="true" />
+            <p className="text-xs font-semibold uppercase tracking-[0.16em] text-gold-700 dark:text-gold-200">
               {item.start || 'Date'}
               {item.end ? ` – ${item.end}` : ''}
             </p>

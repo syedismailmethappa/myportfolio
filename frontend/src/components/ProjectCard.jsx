@@ -34,12 +34,12 @@ export default function ProjectCard({ project }) {
 
   return (
     <motion.article
-      className={`glass h-full overflow-hidden transition duration-300 hover:border-red-400/40 ${
+      className={`glass h-full overflow-hidden transition duration-300 hover:border-gold-400/50 ${
         project.featured ? 'lg:col-span-2' : ''
       }`}
       whileHover={reduce ? undefined : { y: -6 }}
     >
-      <div className={project.featured ? 'grid lg:grid-cols-2' : ''}>
+      <div className={project.featured ? 'grid grid-cols-1 lg:grid-cols-2' : ''}>
         {project.image ? (
           <img src={project.image} alt={`${project.title} preview`} className="h-52 w-full object-cover lg:h-full" />
         ) : (

@@ -59,7 +59,7 @@ export default function SkillCard({ group }) {
                 aria-label={`View ${item.name} code example`}
                 onClick={() => setSelectedSkill(item)}
               >
-                <Icon size={16} aria-hidden="true" className="text-red-700 dark:text-red-300" />
+                <Icon size={16} aria-hidden="true" className="text-gold-700 dark:text-gold-200" />
                 <span>{item.name}</span>
               </button>
             </li>
@@ -80,7 +80,7 @@ export default function SkillCard({ group }) {
           <div className="p-6 sm:p-8">
             <div className="flex items-start justify-between gap-5">
               <div>
-                <p className="text-xs font-semibold uppercase tracking-[0.18em] text-red-300">Code example</p>
+                <p className="text-xs font-semibold uppercase tracking-[0.18em] text-gold-200">Code example</p>
                 <h3 id="skill-code-title" className="mt-2 font-display text-2xl font-semibold">
                   {selectedSkill.name}
                 </h3>
