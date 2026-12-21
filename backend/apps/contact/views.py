@@ -45,12 +45,13 @@ class ContactView(APIView):
 
         if not all(
             (
-                settings.EMAIL_HOST_USER,
-                settings.EMAIL_HOST_PASSWORD,
+                settings.GOOGLE_CLIENT_ID,
+                settings.GOOGLE_CLIENT_SECRET,
+                settings.GOOGLE_REFRESH_TOKEN,
                 settings.CONTACT_RECEIVER_EMAIL,
             )
         ):
-            logger.error('Gmail SMTP settings are incomplete.')
+            logger.error('Gmail API OAuth settings are incomplete.')
             return Response(
                 {
                     'ok': False,
@@ -63,7 +64,7 @@ class ContactView(APIView):
         try:
             send_contact_email(data)
         except EmailDeliveryError:
-            logger.exception('Unable to deliver portfolio contact email via Gmail SMTP.')
+            logger.exception('Unable to deliver portfolio contact email via Gmail API.')
             return Response(
                 {
                     'ok': False,

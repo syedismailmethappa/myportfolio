@@ -30,7 +30,15 @@ For local development, the example environment uses SQLite and enables Django de
 python -c "from django.core.management.utils import get_random_secret_key; print(get_random_secret_key())"
 ```
 
-Configure contact email with Gmail SMTP. In the Google Account used to send messages, enable 2-Step Verification and create an App Password under **Security > 2-Step Verification > App passwords**. Set `EMAIL_HOST_USER` to that Gmail address, `EMAIL_HOST_PASSWORD` to the generated App Password (not your normal Gmail password), and `CONTACT_RECEIVER_EMAIL` to the inbox that should receive messages. Keep the App Password only in the ignored backend `.env` file locally and in the backend host's secret environment variables in production; never put it in the frontend.
+Configure contact email with Gmail API OAuth 2.0:
+
+1. In [Google Cloud Console](https://console.cloud.google.com/), select your project and enable the Gmail API.
+2. Configure the OAuth consent screen. Add the sending Gmail account as a test user while the app is in Testing mode.
+3. Use a **Web application** OAuth client and add `http://localhost:8765/` as an authorized redirect URI.
+4. Put `GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET` in the ignored `backend/.env` file, then run `python manage.py generate_gmail_refresh_token` from the `backend` directory. Sign in as the Gmail account that will send the messages and grant the `https://www.googleapis.com/auth/gmail.send` scope. The command saves `GOOGLE_REFRESH_TOKEN` into `backend/.env` without printing it.
+5. Set `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, `GOOGLE_REFRESH_TOKEN`, and `CONTACT_RECEIVER_EMAIL` in the Render backend's Environment settings. The OAuth-authorized Gmail account must be allowed to send as the configured contact receiver address.
+
+Never put OAuth credentials in the frontend or commit them. Google refresh tokens for external OAuth apps left in Testing mode expire after seven days; a production deployment may require publishing and verifying the OAuth consent screen for the Gmail send scope.
 
 Apply migrations, optionally create an admin user, and start Django:
 
@@ -56,13 +64,13 @@ Open <http://127.0.0.1:5173/>. Vite proxies `/api` requests to Django at `127.0.
 
 ### 3. Test contact email
 
-Run the API tests; they use an in-memory email backend and do not send real email:
+Run the API tests; they mock OAuth refresh and Gmail API calls and do not send real email:
 
 ```powershell
 python manage.py test apps.contact
 ```
 
-For a real delivery check, configure the Gmail address and App Password, start both servers, and submit the portfolio contact form. A successful response means Gmail accepted the email; check the configured inbox and spam folder. Valid submissions are also stored in the database and appear in Django admin under **Contact messages**. The API validates all fields, sets the visitor's email as Reply-To, checks a honeypot field, and rate-limits submissions. SMTP configuration or delivery failures return a safe `503` message and are logged by Django.
+For a real delivery check, configure the OAuth credentials, start both servers, and submit the portfolio contact form. A successful response means Gmail accepted the email; check the configured inbox and spam folder. Valid submissions are also stored in the database and appear in Django admin under **Contact messages**. The API validates all fields, sets the visitor's email as Reply-To, checks a honeypot field, and rate-limits submissions. Gmail API configuration or delivery failures return a safe `503` message and are logged by Django.
 
 ## Customize your portfolio
 
@@ -93,12 +101,9 @@ Deploy the frontend and API separately, or configure your hosting platform to se
    - `POSTGRES_DB`, `POSTGRES_USER`, `POSTGRES_PASSWORD`, `POSTGRES_HOST`, and `POSTGRES_PORT`
    - `CORS_ALLOWED_ORIGINS`: comma-separated frontend origins, including `https://`
    - `CSRF_TRUSTED_ORIGINS`: comma-separated HTTPS origins used to access Django admin
-   - `EMAIL_HOST=smtp.gmail.com`
-   - `EMAIL_PORT=587`
-   - `EMAIL_USE_TLS=True`
-   - `EMAIL_HOST_USER`: the Gmail account used to send contact messages
-   - `EMAIL_HOST_PASSWORD`: that account's Google App Password (keep it in Render's secret environment settings)
-   - `EMAIL_TIMEOUT=15`
+   - `GOOGLE_CLIENT_ID`
+   - `GOOGLE_CLIENT_SECRET`
+   - `GOOGLE_REFRESH_TOKEN`
    - `CONTACT_RECEIVER_EMAIL=ismailmethappa@gmail.com`
 3. Use `python manage.py migrate` as the Render pre-deploy command, and use `pip install -r requirements.txt && python manage.py collectstatic --noinput` as the build command.
 4. Start the service with `gunicorn config.wsgi:application --bind 0.0.0.0:$PORT` (or use the included `Procfile`). Create the Django admin user through a one-off console/management command.
@@ -115,4 +120,4 @@ Set `VITE_API_URL` to the deployed Django API origin (for example `https://your-
 - `GET /api/health/` — API health status.
 - `POST /api/contact/` — JSON fields: `name`, `email`, `subject`, `message`; optional honeypot field: `hp_field`.
 
-The contact endpoint returns `201` after email delivery and database storage, `400` for invalid input, `429` when the configured anonymous rate limit is exceeded, and `503` if Gmail SMTP is not configured or cannot deliver the message.
+The contact endpoint returns `201` after Gmail accepts the email and the message is stored, `400` for invalid input, `429` when the configured anonymous rate limit is exceeded, and `503` if Gmail API OAuth is not configured or cannot deliver the message.

@@ -1,8 +1,14 @@
 """Validation for public contact submissions."""
 
+import unicodedata
+
 from rest_framework import serializers
 
 from .models import ContactMessage
+
+
+def _contains_control_characters(value):
+    return any(unicodedata.category(char) == 'Cc' for char in value)
 
 
 class ContactSerializer(serializers.ModelSerializer):
@@ -25,9 +31,13 @@ class ContactSerializer(serializers.ModelSerializer):
         return cleaned
 
     def validate_email(self, value):
+        if _contains_control_characters(value):
+            raise serializers.ValidationError('Please enter a valid email address.')
         return value.strip().lower()
 
     def validate_subject(self, value):
+        if _contains_control_characters(value):
+            raise serializers.ValidationError('Subject must not contain control characters.')
         cleaned = ' '.join(value.split())
         if len(cleaned) < 3:
             raise serializers.ValidationError('Please enter a subject of at least 3 characters.')
