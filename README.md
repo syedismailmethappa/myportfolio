@@ -30,7 +30,7 @@ For local development, the example environment uses SQLite and enables Django de
 python -c "from django.core.management.utils import get_random_secret_key; print(get_random_secret_key())"
 ```
 
-The example already sets `EMAIL_HOST_USER` and `CONTACT_RECEIVER_EMAIL` to `ismailmethappa@gmail.com`. In `backend\.env`, set `EMAIL_HOST_PASSWORD` to a Gmail **App Password** created from your Google Account (2-Step Verification must be enabled). Do not use your normal Gmail password, commit the `.env` file, or put this password in the frontend. Keep the App Password only in this ignored backend `.env` file locally and in the backend host's secret environment variables in production.
+Configure contact email with Gmail SMTP. In the Google Account used to send messages, enable 2-Step Verification and create an App Password under **Security > 2-Step Verification > App passwords**. Set `EMAIL_HOST_USER` to that Gmail address, `EMAIL_HOST_PASSWORD` to the generated App Password (not your normal Gmail password), and `CONTACT_RECEIVER_EMAIL` to the inbox that should receive messages. Keep the App Password only in the ignored backend `.env` file locally and in the backend host's secret environment variables in production; never put it in the frontend.
 
 Apply migrations, optionally create an admin user, and start Django:
 
@@ -56,13 +56,13 @@ Open <http://127.0.0.1:5173/>. Vite proxies `/api` requests to Django at `127.0.
 
 ### 3. Test contact email
 
-Run the API tests; they use Django's in-memory email backend and do not send real email:
+Run the API tests; they use an in-memory email backend and do not send real email:
 
 ```powershell
 python manage.py test apps.contact
 ```
 
-For a real delivery check, start both servers and submit the portfolio contact form. A successful response means Django accepted the email for delivery; check the configured Gmail inbox and spam folder. Valid submissions are also stored in the database and appear in Django admin under **Contact messages**. The API validates all fields, sets the visitor's email as Reply-To, checks a honeypot field, and rate-limits submissions. SMTP configuration/delivery failures return a safe `503` message and are logged by Django; correct the backend credentials and retry.
+For a real delivery check, configure the Gmail address and App Password, start both servers, and submit the portfolio contact form. A successful response means Gmail accepted the email; check the configured inbox and spam folder. Valid submissions are also stored in the database and appear in Django admin under **Contact messages**. The API validates all fields, sets the visitor's email as Reply-To, checks a honeypot field, and rate-limits submissions. SMTP configuration or delivery failures return a safe `503` message and are logged by Django.
 
 ## Customize your portfolio
 
@@ -93,9 +93,12 @@ Deploy the frontend and API separately, or configure your hosting platform to se
    - `POSTGRES_DB`, `POSTGRES_USER`, `POSTGRES_PASSWORD`, `POSTGRES_HOST`, and `POSTGRES_PORT`
    - `CORS_ALLOWED_ORIGINS`: comma-separated frontend origins, including `https://`
    - `CSRF_TRUSTED_ORIGINS`: comma-separated HTTPS origins used to access Django admin
-   - `EMAIL_HOST=smtp.gmail.com`, `EMAIL_PORT=587`, `EMAIL_USE_TLS=True`, and `EMAIL_TIMEOUT=15`
-   - `EMAIL_HOST_USER=ismailmethappa@gmail.com`
-   - `EMAIL_HOST_PASSWORD`: your Gmail App Password (keep it in Render's secret environment settings)
+   - `EMAIL_HOST=smtp.gmail.com`
+   - `EMAIL_PORT=587`
+   - `EMAIL_USE_TLS=True`
+   - `EMAIL_HOST_USER`: the Gmail account used to send contact messages
+   - `EMAIL_HOST_PASSWORD`: that account's Google App Password (keep it in Render's secret environment settings)
+   - `EMAIL_TIMEOUT=15`
    - `CONTACT_RECEIVER_EMAIL=ismailmethappa@gmail.com`
 3. Use `python manage.py migrate` as the Render pre-deploy command, and use `pip install -r requirements.txt && python manage.py collectstatic --noinput` as the build command.
 4. Start the service with `gunicorn config.wsgi:application --bind 0.0.0.0:$PORT` (or use the included `Procfile`). Create the Django admin user through a one-off console/management command.
@@ -112,4 +115,4 @@ Set `VITE_API_URL` to the deployed Django API origin (for example `https://your-
 - `GET /api/health/` — API health status.
 - `POST /api/contact/` — JSON fields: `name`, `email`, `subject`, `message`; optional honeypot field: `hp_field`.
 
-The contact endpoint returns `201` after email delivery and database storage, `400` for invalid input, `429` when the configured anonymous rate limit is exceeded, and `503` if SMTP is missing or cannot deliver the message.
+The contact endpoint returns `201` after email delivery and database storage, `400` for invalid input, `429` when the configured anonymous rate limit is exceeded, and `503` if Gmail SMTP is not configured or cannot deliver the message.

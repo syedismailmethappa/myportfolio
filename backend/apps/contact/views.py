@@ -1,16 +1,15 @@
 """Public endpoints for health checks and contact submissions."""
 
 import logging
-import smtplib
 
 from django.conf import settings
-from django.core.mail import EmailMessage
 from rest_framework import status
 from rest_framework.permissions import AllowAny
 from rest_framework.response import Response
 from rest_framework.throttling import AnonRateThrottle
 from rest_framework.views import APIView
 
+from .email import EmailDeliveryError, send_contact_email
 from .serializers import ContactSerializer
 
 logger = logging.getLogger(__name__)
@@ -51,7 +50,7 @@ class ContactView(APIView):
                 settings.CONTACT_RECEIVER_EMAIL,
             )
         ):
-            logger.error('Contact email settings are incomplete.')
+            logger.error('Gmail SMTP settings are incomplete.')
             return Response(
                 {
                     'ok': False,
@@ -61,23 +60,10 @@ class ContactView(APIView):
             )
 
         data = serializer.validated_data
-        email = EmailMessage(
-            subject=f"Portfolio contact: {data['subject']}",
-            body=(
-                f"Name: {data['name']}\n"
-                f"Email: {data['email']}\n"
-                f"Subject: {data['subject']}\n\n"
-                f"{data['message']}"
-            ),
-            from_email=settings.DEFAULT_FROM_EMAIL,
-            to=[settings.CONTACT_RECEIVER_EMAIL],
-            reply_to=[data['email']],
-        )
         try:
-            if not email.send(fail_silently=False):
-                raise smtplib.SMTPException('SMTP backend did not send the message.')
-        except (smtplib.SMTPException, OSError):
-            logger.exception('Unable to deliver portfolio contact email.')
+            send_contact_email(data)
+        except EmailDeliveryError:
+            logger.exception('Unable to deliver portfolio contact email via Gmail SMTP.')
             return Response(
                 {
                     'ok': False,
